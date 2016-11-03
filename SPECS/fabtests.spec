@@ -1,11 +1,11 @@
 Name: fabtests
-Version: 1.1.0
+Version: 1.3.0
 Release: 1%{?dist}
 Summary: Test suite for libfabric API
 Group: System Environment/Libraries
 License: GPLv2 or BSD
 Url: http://www.github.com/ofiwg/fabtests
-Source: https://www.openfabrics.org/downloads/ofi/%{name}-%{version}.tar.bz2
+Source: https://github.com/ofiwg/%{name}/releases/download/v%{version}/%{name}-%{version}.tar.bz2
 BuildRequires: libfabric-devel
 
 %description
@@ -28,8 +28,13 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_bindir}/*
 %{_mandir}/man7/*
 %doc AUTHORS COPYING README
+%{_prefix}/share/fabtests/test_configs
 
 %changelog
+* Tue May 31 2016 Honggang Li <honli@redhat.com> - 1.3.0-1
+- Rebase to upstream release 1.3.0.
+- Related: bz1280146
+
 * Fri Aug 14 2015 Honggang Li <honli@redhat.com> - 1.1.0-1
 - Rebase to upstream 1.1.0
 - Resolves: bz1253513
