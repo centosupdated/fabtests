@@ -1,5 +1,5 @@
 Name:           fabtests
-Version:        1.6.2
+Version:        1.8.0
 Release:        1%{?dist}
 Summary:        Test suite for libfabric API
 # include/jsmn.h and common/jsmn.c are licensed under MIT.
@@ -7,9 +7,10 @@ Summary:        Test suite for libfabric API
 # additionaly expressly allow the option to be licensed under GPLv2.
 # See the license headers in individual source files to see which those are.
 License:        BSD and (BSD or GPLv2) and MIT
-Url:            https://github.com/ofiwg/fabtests
-Source:         https://github.com/ofiwg/%{name}/releases/download/v%{version}/%{name}-%{version}.tar.bz2
+Url:            https://github.com/ofiwg/libfabric
+Source:         https://github.com/ofiwg/libfabric/releases/download/v%{version}/%{name}-%{version}.tar.gz
 Patch0:         0001-adjust-shebang-lines-in-rft_yaml_to_junit_xml-and-ru.patch
+Patch1:         runfabtests-python3.patch
 BuildRequires:  libfabric-devel >= %{version}
 %ifarch %{valgrind_arches}
 BuildRequires:  valgrind-devel
@@ -22,7 +23,8 @@ fabric software library.
 
 %prep
 %setup -q
-%patch0 -p1
+%patch0 -p2
+%patch1 -p2
 
 %build
 %configure \
@@ -40,11 +42,16 @@ rm -f %{buildroot}%{_libdir}/*.la
 %files
 %{_datadir}/%{name}/
 %{_bindir}/*
+%{_mandir}/man1/*
 %{_mandir}/man7/*
 %doc AUTHORS README
 %license COPYING
 
 %changelog
+* Mon Jul  1 2019 Honggang Li <honli@redhat.com> - 1.8.0-1
+- Rebase to upstream release v1.8.0
+- Resolves: bz1710870
+
 * Mon Dec 10 2018 Honggang Li <honli@redhat.com> - 1.6.2-1
 - Rebase to upstream release v1.6.2
 - Resolves: bz1654871
