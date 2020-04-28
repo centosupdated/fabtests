@@ -1,5 +1,5 @@
 Name:           fabtests
-Version:        1.8.0
+Version:        1.9.0rc1
 Release:        1%{?dist}
 Summary:        Test suite for libfabric API
 # include/jsmn.h and common/jsmn.c are licensed under MIT.
@@ -8,7 +8,7 @@ Summary:        Test suite for libfabric API
 # See the license headers in individual source files to see which those are.
 License:        BSD and (BSD or GPLv2) and MIT
 Url:            https://github.com/ofiwg/libfabric
-Source:         https://github.com/ofiwg/libfabric/releases/download/v%{version}/%{name}-%{version}.tar.gz
+Source:         https://github.com/ofiwg/libfabric/releases/download/v%{version}/%{name}-%{version}.tar.bz2
 Patch0:         0001-adjust-shebang-lines-in-rft_yaml_to_junit_xml-and-ru.patch
 Patch1:         runfabtests-python3.patch
 BuildRequires:  libfabric-devel >= %{version}
@@ -48,6 +48,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 %license COPYING
 
 %changelog
+* Mon Nov 11 2019 Honggang Li <honli@redhat.com> - 1.9.0rc1-1
+- Rebase to upstream release v1.9.0rc1
+- Resolves: bz1770650
+
 * Mon Jul  1 2019 Honggang Li <honli@redhat.com> - 1.8.0-1
 - Rebase to upstream release v1.8.0
 - Resolves: bz1710870
