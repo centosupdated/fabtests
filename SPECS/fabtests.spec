@@ -1,5 +1,5 @@
 Name: fabtests
-Version: 1.7.0
+Version: 1.7.2
 Release: 1%{?dist}
 Summary: Test suite for libfabric API
 License: GPLv2 or BSD
@@ -42,6 +42,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_prefix}/share/fabtests/test_configs
 
 %changelog
+* Fri Mar 20 2020 Honggang Li <honli@redhat.com> - 1.7.2-1
+- Rebase to latest release 1.7.2
+- Resolves: bz1796775
+
 * Thu Jan 31 2019 Honggang Li <honli@redhat.com> - 1.7.0-1
 - Rebase to latest release 1.7.0
 - Resolves: bz1635032
