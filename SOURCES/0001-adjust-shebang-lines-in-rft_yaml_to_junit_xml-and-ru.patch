@@ -14,7 +14,7 @@ index aba23be6f..73f55d07b 100755
 +++ b/fabtests/scripts/runfabtests.sh
 @@ -1,4 +1,4 @@
 -#!/usr/bin/env bash
-+#!/bin/bash
++#!/usr/bin/bash
  
  #
  # Copyright (c) 2017-2019, Intel Corporation.  All rights reserved.

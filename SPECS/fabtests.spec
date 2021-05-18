@@ -1,5 +1,5 @@
 Name:           fabtests
-Version:        1.10.0
+Version:        1.11.2
 Release:        1%{?dist}
 Summary:        Test suite for libfabric API
 # include/jsmn.h and common/jsmn.c are licensed under MIT.
@@ -10,7 +10,6 @@ License:        BSD and (BSD or GPLv2) and MIT
 Url:            https://github.com/ofiwg/libfabric
 Source:         https://github.com/ofiwg/libfabric/releases/download/v%{version}/%{name}-%{version}.tar.bz2
 Patch0:         0001-adjust-shebang-lines-in-rft_yaml_to_junit_xml-and-ru.patch
-Patch1:         runfabtests-python3.patch
 BuildRequires:  libfabric-devel >= %{version}
 %ifarch %{valgrind_arches}
 BuildRequires:  valgrind-devel
@@ -24,7 +23,6 @@ fabric software library.
 %prep
 %setup -q
 %patch0 -p2
-%patch1 -p2
 
 %build
 %configure \
@@ -48,6 +46,14 @@ rm -f %{buildroot}%{_libdir}/*.la
 %license COPYING
 
 %changelog
+* Tue Dec 22 2020 Honggang Li <honli@redhat.com> - 1.11.2-1
+- Rebase to upstream release v1.11.2
+- Resolves: bz1909635
+
+* Tue Nov 17 2020 Honggang Li <honli@redhat.com> - 1.11.1-1
+- Rebase to upstream release v1.11.1
+- Resolves: bz1856274
+
 * Sat Apr 25 2020 Honggang Li <honli@redhat.com> - 1.10.0
 - Rebase to upstream release v1.10.0
 - Resolves: bz1770651
