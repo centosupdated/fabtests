@@ -1,6 +1,6 @@
 Name:           fabtests
-Version:        1.12.1
-Release:        3%{?dist}
+Version:        1.14.0
+Release:        1%{?dist}
 Summary:        Test suite for libfabric API
 # include/jsmn.h and common/jsmn.c are licensed under MIT.
 # All other source files permit distribution under BSD. Some of them
@@ -41,6 +41,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 %license COPYING
 
 %changelog
+* Thu Nov 25 2021 Honggang Li <honli@redhat.com> - 1.14.0-1
+- Rebase to upstream release v1.14.0
+- Related: rhbz#2015405
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.12.1-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
