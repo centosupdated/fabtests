@@ -1,5 +1,5 @@
 Name:           fabtests
-Version:        1.12.1
+Version:        1.14.0
 Release:        1%{?dist}
 Summary:        Test suite for libfabric API
 # include/jsmn.h and common/jsmn.c are licensed under MIT.
@@ -15,6 +15,7 @@ BuildRequires:  libfabric-devel >= %{version}
 BuildRequires:  valgrind-devel
 %endif
 BuildRequires:  gcc
+BuildRequires:  make
 
 %description
 Fabtests provides a set of examples that uses libfabric - a high-performance
@@ -46,6 +47,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 %license COPYING
 
 %changelog
+* Fri Nov 26 2021 Honggang Li <honli@redhat.com> - 1.14.0-1
+- Rebase to upstream release v1.14.0
+- Resolves: bz2008510
+
 * Thu May 13 2021 Honggang Li <honli@redhat.com> - 1.12.1-1
 - Rebase to upstream release v1.12.1
 - Resolves: bz1960071
