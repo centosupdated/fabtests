@@ -1,5 +1,5 @@
 Name:           fabtests
-Version:        1.14.0
+Version:        1.15.1
 Release:        1%{?dist}
 Summary:        Test suite for libfabric API
 # include/jsmn.h and common/jsmn.c are licensed under MIT.
@@ -11,9 +11,7 @@ Url:            https://github.com/ofiwg/libfabric
 Source:         https://github.com/ofiwg/libfabric/releases/download/v%{version}/%{name}-%{version}.tar.bz2
 Patch0:         0001-adjust-shebang-lines-in-rft_yaml_to_junit_xml-and-ru.patch
 BuildRequires:  libfabric-devel >= %{version}
-%ifarch %{valgrind_arches}
 BuildRequires:  valgrind-devel
-%endif
 BuildRequires:  gcc
 BuildRequires:  make
 
@@ -22,15 +20,11 @@ Fabtests provides a set of examples that uses libfabric - a high-performance
 fabric software library.
 
 %prep
-%setup -q
+%setup -q -n %{name}-%{version}
 %patch0 -p2
 
 %build
-%configure \
-%ifarch %{valgrind_arches}
-  --with-valgrind \
-%endif
-
+%configure --with-valgrind
 make %{?_smp_mflags} V=1
 
 %install
@@ -47,6 +41,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 %license COPYING
 
 %changelog
+* Fri Aug 19 2022 Michal Schmidt <mschmidt@redhat.com> - 1.15.1-1
+- Update to upstream release 1.15.1
+- Resolves: rhbz#2114061
+
 * Fri Nov 26 2021 Honggang Li <honli@redhat.com> - 1.14.0-1
 - Rebase to upstream release v1.14.0
 - Resolves: bz2008510
